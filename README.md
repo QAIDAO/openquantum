@@ -4,9 +4,31 @@ This repository was initialized from the [OpenQuantum 0.0.4 source distribution]
 That distribution contains the project description, license, and packaging metadata.
 The Python implementation is still needed to build a usable package.
 
-GitHub Actions builds and checks distributions on `main`, pull requests, and manual runs.
-To release once the implementation is restored, use an unused package version and publish its matching GitHub Release tag, such as `v0.0.5`.
-The workflow checks for Python modules in the wheel and verifies installation before uploading through PyPI Trusted Publishing.
+## Development
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the repository root.
+The repository uses Python 3.12 for local development and CI.
+
+```sh
+uv python install
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python -m pytest
+```
+
+Use `uv run --locked ruff format .` to format changes. Use `uv add --dev` for development tools and `uv add` for confirmed runtime dependencies, then commit both `pyproject.toml` and `uv.lock`. Open a pull request to run the same checks and build the sdist and wheel on GitHub.
+
+Place the implementation under `src/` when it is recovered, confirm its imports, and declare their distribution names as runtime dependencies. The historical requirements are in the [0.0.4 metadata](https://pypi.org/pypi/openquantum/0.0.4/json). They include `pytorch>=2.0.0`, which needs to be reconciled with the implementation. Remove `tool.uv.package = false` at that point to enable editable installs.
+
+## Release
+
+```sh
+uv build --no-sources
+uv run --locked twine check --strict dist/*.whl dist/*.tar.gz
+```
+
+After the implementation is restored and PyPI Trusted Publishing is configured, set an unused version in `pyproject.toml`, update `uv.lock` with `uv lock`, and publish a GitHub Release from that commit with its matching tag, such as `v0.0.5`. The release workflow checks for Python modules, validates the tag, and installs the wheel in a clean environment before uploading to PyPI.
 
 ## Updata 2026.01.22.
 /x-poem: Projection-Operator embEdding froM eXcited wavefunctions neural-nets/
