@@ -1,5 +1,13 @@
 # OpenQuantum
 
+This repository was initialized from the [OpenQuantum 0.0.4 source distribution](https://pypi.org/project/openquantum/0.0.4/).
+That distribution contains the project description, license, and packaging metadata.
+The Python implementation is still needed to build a usable package.
+
+GitHub Actions builds and checks distributions on `main`, pull requests, and manual runs.
+To release once the implementation is restored, use an unused package version and publish its matching GitHub Release tag, such as `v0.0.5`.
+The workflow checks for Python modules in the wheel and verifies installation before uploading through PyPI Trusted Publishing.
+
 ## Updata 2026.01.22.
 /x-poem: Projection-Operator embEdding froM eXcited wavefunctions neural-nets/
 
